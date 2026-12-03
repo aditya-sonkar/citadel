@@ -1,58 +1,125 @@
-import React from 'react';
+import Link from "next/link";
 
-const Footer: React.FC = () => {
+const columns = [
+  {
+    title: "PRODUCT",
+    links: [
+      { label: "Features", href: "/#features" },
+      { label: "How it Works", href: "/#what-we-do" },
+      { label: "Pricing", href: "/#pricing" },
+      { label: "Changelog", href: "#" },
+    ],
+  },
+  {
+    title: "RESOURCES",
+    links: [
+      { label: "Documentation", href: "#" },
+      { label: "API Reference", href: "#" },
+      { label: "Security", href: "#" },
+      { label: "Status", href: "#" },
+    ],
+  },
+  {
+    title: "COMPANY",
+    links: [
+      { label: "About", href: "#" },
+      { label: "Support", href: "/#faq" },
+      { label: "Contact", href: "/#cta" },
+    ],
+  },
+];
+
+export default function Footer() {
   return (
-    <footer className="w-full border-t border-black/[0.06] dark:border-white/[0.06] bg-transparent">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 pt-20 pb-6 flex flex-col w-full">
+    <footer className="w-full border-t border-white/[0.08] bg-[#010100] px-6 font-sans text-white lg:px-10">
+      <div className="mx-auto max-w-[1320px] pt-16 pb-8">
+        {/* Top Content */}
+        <div className="flex flex-col justify-between gap-12 pb-16 lg:flex-row lg:gap-20">
+          {/* Brand Column */}
+          <div className="max-w-xs">
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                className="h-[18px] w-[18px] text-white"
+                fill="currentColor"
+              >
+                <rect
+                  x="9.4"
+                  y="2.6"
+                  width="5.2"
+                  height="5.2"
+                  transform="rotate(45 12 5.2)"
+                />
+                <rect
+                  x="2.6"
+                  y="9.4"
+                  width="5.2"
+                  height="5.2"
+                  transform="rotate(45 5.2 12)"
+                />
+                <rect
+                  x="16.2"
+                  y="9.4"
+                  width="5.2"
+                  height="5.2"
+                  transform="rotate(45 18.8 12)"
+                />
+                <rect
+                  x="9.4"
+                  y="16.2"
+                  width="5.2"
+                  height="5.2"
+                  transform="rotate(45 12 18.8)"
+                />
+              </svg>
+              <span className="text-lg font-medium tracking-tight text-white">
+                Citadel
+              </span>
+            </Link>
 
-        {/* ── Services columns — spaced evenly across layout ── */}
-        <div className="flex flex-col md:flex-row justify-between gap-10 md:gap-16 mb-20 w-full">
-          <div className="flex flex-col gap-3">
-            <span className="text-[9px] font-mono tracking-[0.2em] text-black/30 dark:text-white/25 uppercase mb-2">SERVICES</span>
-            <a href="/login" className="text-sm text-black/60 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors font-sans">IAM Dashboard</a>
-            <a href="/login" className="text-sm text-black/60 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors font-sans">Policy Simulator</a>
-            <a href="/login" className="text-sm text-black/60 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors font-sans">JSON Policy Builder</a>
-            <a href="/login" className="text-sm text-black/60 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors font-sans">Audit Logs Viewer</a>
+            <p className="mt-4 text-xs leading-relaxed text-white/45 sm:text-[13px]">
+              Authorization infrastructure for teams that need to know why.
+            </p>
           </div>
-          <div className="flex flex-col gap-3">
-            <span className="text-[9px] font-mono tracking-[0.2em] text-black/30 dark:text-white/25 uppercase mb-2">SECURITY</span>
-            <a href="#" className="text-sm text-black/60 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors font-sans">Zero Trust Access</a>
-            <a href="#" className="text-sm text-black/60 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors font-sans">Permission Boundaries</a>
-            <a href="#" className="text-sm text-black/60 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors font-sans">Role-Based Access Control</a>
-            <a href="#" className="text-sm text-black/60 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors font-sans">Multi-Factor Auth (MFA)</a>
-          </div>
-          <div className="flex flex-col gap-3">
-            <span className="text-[9px] font-mono tracking-[0.2em] text-black/30 dark:text-white/25 uppercase mb-2">DEVELOPERS</span>
-            <a href="#" className="text-sm text-black/60 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors font-sans">SDKs & API Reference</a>
-            <a href="#" className="text-sm text-black/60 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors font-sans">CLI Tools</a>
-            <a href="#" className="text-sm text-black/60 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors font-sans">Policy Schema</a>
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-sm text-black/60 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors font-sans">GitHub Repository</a>
-          </div>
-          <div className="flex flex-col gap-3">
-            <span className="text-[9px] font-mono tracking-[0.2em] text-black/30 dark:text-white/25 uppercase mb-2">RESOURCES & SUPPORT</span>
-            <a href="#" className="text-sm text-black/60 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors font-sans">Site Terms of Use</a>
-            <a href="#" className="text-sm text-black/60 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors font-sans">Privacy Policy</a>
-            <a href="#" className="text-sm text-black/60 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors font-sans">Cookie Preferences</a>
-            <a href="#" className="text-sm text-black/60 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors font-sans">Customer Feedback</a>
+
+          {/* Link Columns */}
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 sm:gap-16 lg:gap-24">
+            {columns.map((col) => (
+              <div key={col.title} className="flex flex-col gap-3">
+                <span className="mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/90">
+                  {col.title}
+                </span>
+                {col.links.map((link) => (
+                  <Link
+                    key={link.label}
+                    href={link.href}
+                    className="text-xs text-white/45 transition-colors hover:text-white sm:text-[13px]"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* ── Lama Lama style bottom strip ── */}
-        <div className="w-full border-t border-black/[0.06] dark:border-white/[0.06] pt-6 flex flex-wrap justify-between items-center text-[9.5px] font-mono uppercase tracking-[0.18em] text-black/60 dark:text-white/60 gap-4 mt-auto">
-          <span>20+ DIGITAL FREAKS</span>
-          <span className="hidden sm:inline">INDIA BASED</span>
-          
-          <span className="hidden md:inline">FOLLOW US</span>
-          
-          <div className="flex gap-6">
-            <a href="#" className="hover:text-black dark:hover:text-white transition-colors">INSTAGRAM +</a>
-            <a href="#" className="hover:text-black dark:hover:text-white transition-colors">LINKEDIN +</a>
+        {/* Bottom Legal Bar */}
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-6 text-[11px] text-white/35 sm:flex-row sm:items-center">
+          <span>© 2026 Citadel IAM. All rights reserved.</span>
+          <div className="flex items-center gap-6">
+            <Link href="#" className="transition-colors hover:text-white">
+              Privacy
+            </Link>
+            <Link href="#" className="transition-colors hover:text-white">
+              Terms
+            </Link>
+            <Link href="#" className="transition-colors hover:text-white">
+              Cookies
+            </Link>
           </div>
         </div>
-
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

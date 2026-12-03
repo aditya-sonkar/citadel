@@ -1,3 +1,5 @@
+"use client";
+
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
 type Theme = 'dark' | 'light';
@@ -10,15 +12,23 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setTheme] = useState<Theme>(() => {
-    const saved = localStorage.getItem('citadel_theme');
-    return saved === 'light' || saved === 'dark' ? saved : 'dark';
-  });
+  const [theme, setTheme] = useState<Theme>('dark');
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('citadel_theme');
+      if (saved === 'light' || saved === 'dark') {
+        setTheme(saved);
+      }
+    }
+  }, []);
 
   const toggleTheme = () => {
     const nextTheme = theme === 'dark' ? 'light' : 'dark';
     setTheme(nextTheme);
-    localStorage.setItem('citadel_theme', nextTheme);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('citadel_theme', nextTheme);
+    }
   };
 
   useEffect(() => {

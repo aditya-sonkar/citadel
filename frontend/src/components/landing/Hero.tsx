@@ -1,121 +1,69 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+"use client";
 
-const Hero: React.FC = () => {
-  const tickerText = "POLICY ENGINE • RBAC • AUDIT LOGGING • PERMISSION BOUNDARIES • USER MANAGEMENT • GROUP MANAGEMENT • POLICY SIMULATOR • ";
+import Link from "next/link";
 
+export default function Hero() {
   return (
-    <section className="w-full relative flex flex-col justify-center text-black dark:text-white min-h-[90vh] lg:min-h-screen pb-8 pt-24 px-6 lg:px-10 overflow-hidden bg-transparent">
+    <section className="relative w-full overflow-hidden bg-[#010100] text-white pt-28 sm:pt-32 md:pt-36">
+      <div className="max-w-[1770px] mx-auto">
+        {/* ── 1. Background Image + Gradient Overlay ── */}
+        <div className="absolute top-0 inset-x-0 w-full h-full z-0 overflow-hidden">
+          <img
+            src="/images/citadel_bg.png"
+            alt="Scenic Mountain Background"
+            className="w-full h-full object-cover object-top opacity-80"
+          />
 
-
-      <div className="relative z-10 w-full flex flex-col h-full justify-center">
-        {/* Main Content Row */}
-        <div className="flex flex-col lg:flex-row lg:items-start justify-between w-full mb-10 mt-12 lg:mt-16">
-
-          <div className="flex flex-col items-start">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.1 }}
-              className="mb-6 lg:mb-8"
-            >
-              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-black/60 dark:text-white/60">
-                CITADEL IAM CONSOLE
-              </span>
-            </motion.div>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="font-extrabold uppercase tracking-[-0.03em] leading-[0.9] text-black dark:text-white"
-              style={{ fontSize: 'clamp(2.5rem, 5.5vw, 5.5rem)' }}
-            >
-              SECURE IDENTITY<br />
-              AND ACCESS<br />
-              MANAGEMENT<br />
-              BUILT FOR MODERN<br />
-              ENTERPRISES.
-            </motion.h1>
-
-            {/* CTA Buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="flex w-full sm:w-auto gap-2 sm:gap-4 mt-8"
-            >
-              <Link
-                to="/login"
-                className="group flex items-center justify-center flex-1 gap-1 sm:gap-2 px-2 sm:px-6 py-3.5 border border-black/20 dark:border-white/[0.15] text-[8px] sm:text-[10px] font-mono tracking-[0.1em] sm:tracking-[0.18em] text-black dark:text-white uppercase hover:bg-white hover:text-black dark:hover:bg-white dark:hover:text-black transition-all text-center"
-              >
-                LAUNCH CONSOLE <span className="hidden sm:inline">↗</span>
-              </Link>
-              <a
-                href="#faq"
-                className="group flex items-center justify-center flex-1 gap-1 sm:gap-2 px-2 sm:px-6 py-3.5 border border-black/20 dark:border-white/[0.15] text-[8px] sm:text-[10px] font-mono tracking-[0.1em] sm:tracking-[0.18em] text-black dark:text-white uppercase hover:bg-white hover:text-black dark:hover:bg-white dark:hover:text-black transition-all text-center"
-              >
-                EXPLORE FEATURES <span className="hidden sm:inline">↗</span>
-              </a>
-            </motion.div>
-          </div>
-
-          {/* Right side floating card - Lama Lama "THIS IS US" style */}
-          <div className="flex flex-col gap-4 w-full lg:w-[540px] mt-12 lg:mt-0 shrink-0 z-20" style={{ perspective: 1000 }}>
-            <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
-              whileHover={{ rotateX: 5, rotateY: -5, scale: 1.02 }}
-              className="bg-white/80 dark:bg-[#1a1a1a]/40 backdrop-blur-md p-4 rounded-sm border border-black dark:border-white/[0.05] group cursor-pointer transition-transform duration-300"
-              style={{ transformStyle: 'preserve-3d' }}
-            >
-              <div className="flex justify-between items-center mb-4" style={{ transform: 'translateZ(20px)' }}>
-                <span className="text-[9px] font-mono tracking-widest uppercase text-black/50 dark:text-white/50 group-hover:text-black dark:group-hover:text-white transition-colors">PLATFORM CORE</span>
-                <span className="text-[9px] font-mono tracking-widest uppercase text-black/30 dark:text-white/30">( - )</span>
-              </div>
-              <div className="w-full h-[280px] rounded-sm border border-black dark:border-white/[0.02] flex items-end p-4 relative overflow-hidden" style={{ transform: 'translateZ(30px)' }}>
-                {/* Background Video */}
-                <video
-                  src="/IAM_hero.mp4"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="absolute inset-0 w-full h-full object-cover z-0 opacity-80 group-hover:opacity-100 grayscale group-hover:grayscale-0 transition-all duration-700 ease-out"
-                />
-                <span className="relative z-10 text-[10px] font-mono uppercase tracking-[0.2em] text-white/90 drop-shadow-md">SYSTEM ONLINE</span>
-              </div>
-            </motion.div>
-          </div>
-
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-[#010100] via-[#010100]/80 to-transparent" />
         </div>
+        {/* ── 2. Hero Content Container ── */}
+        <div className="relative z-10 max-w-6xl mx-auto px-6 flex flex-col items-center text-center">
 
-        {/* Slow-moving Enterprise Ticker (Full Width) */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="w-full overflow-hidden border-t border-b border-black/10 dark:border-white/[0.08] py-4.5 mt-10 bg-black/[0.01] dark:bg-white/[0.01]"
-        >
-          <div className="relative w-full flex overflow-x-hidden">
-            <div
-              className="animate-marquee whitespace-nowrap flex text-[11px] font-mono tracking-[0.22em] text-black/70 dark:text-white/60 uppercase"
-              style={{ animationDuration: '70s' }}
+          {/* Main Heading */}
+          <h1 className="text-[clamp(25px,4.2vw,45px)] tracking-tight text-white max-w-4xl leading-[1.08] mb-6 drop-shadow-sm">
+            Identity and Access Control <br />
+            <span className="text-white">Without The Complexity</span>
+          </h1>
+
+          {/* Subtitle */}
+          <p className="text-[clamp(14px,4.2vw,20px)] text-white/80 max-w-2xl font-normal leading-relaxed mb-8 drop-shadow">
+            Meet Citadel — a self-administered IAM system with declarative JSON policies, hard permission boundaries, and real-time path tracing before you deploy.
+          </p>
+
+          {/* Action Buttons */}
+          <div className="flex w-full sm:w-auto flex-col sm:flex-row items-center gap-3 sm:gap-4 mb-8">
+            <Link
+              href="/signup"
+              className="w-full sm:w-auto px-7 py-3 bg-[#0C0D0D] hover:bg-[#141616] text-white text-sm font-medium text-center border border-white/15 shadow-xl transition-all"
             >
-              <span className="pr-4">
-                {tickerText}{tickerText}{tickerText}
-              </span>
-              <span>
-                {tickerText}{tickerText}{tickerText}
-              </span>
-            </div>
+              Launch Console
+            </Link>
+            <Link
+              href="#features"
+              className="w-full sm:w-auto px-7 py-3 bg-white hover:bg-zinc-100 text-black text-sm font-medium text-center shadow-xl transition-all"
+            >
+              See How It Works
+            </Link>
           </div>
-        </motion.div>
 
+          {/* {Dashboard Image} */}
+          <div className="relative w-full max-w-6xl">
+            <img
+              src="/images/citadel-dashboard.png" // Dashboard Image Desktop
+              alt="Citadel IAM Platform Showcase"
+              className="hidden md:block w-full h-auto object-cover"
+            />
+
+            <img
+              src="/images/citadel_dashboard_sm.png" // Dashboard Image Mobile
+              alt="Citadel IAM Platform Mobile"
+              className="block md:hidden w-full h-auto"
+            />
+
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 sm:h-32 md:h-40 bg-gradient-to-t from-[#010100] via-[#010100]/60 to-transparent" />
+          </div>
+        </div>
       </div>
     </section>
   );
-};
-
-export default Hero;
+}

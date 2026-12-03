@@ -1,5 +1,7 @@
+"use client";
+
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '../ThemeProvider';
 
@@ -34,12 +36,14 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, isAdmin, isR
 
   // State for collapsible sections, synced with localStorage
   const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>(() => {
-    const saved = localStorage.getItem('citadel_sidebar_sections');
-    if (saved) {
-      try {
-        return JSON.parse(saved);
-      } catch (e) {
-        // ignore
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('citadel_sidebar_sections');
+      if (saved) {
+        try {
+          return JSON.parse(saved);
+        } catch (e) {
+          // ignore
+        }
       }
     }
     return {
@@ -185,7 +189,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, isAdmin, isR
 
         {/* Brand / Logo & Close Button */}
         <div className="h-[60px] flex shrink-0 items-center justify-between pl-[14px] pr-4 border-b border-zinc-200 dark:border-zinc-800">
-          <Link to="/" className="flex items-center gap-2 font-medium text-[15px] text-zinc-900 dark:text-zinc-100 select-none">
+          <Link href="/" className="flex items-center gap-2 font-medium text-[15px] text-zinc-900 dark:text-zinc-100 select-none">
             <svg className="w-4 h-4 text-zinc-900 dark:text-white shrink-0" viewBox="0 0 100 100" fill="currentColor">
               <polygon points="50,10 65,25 50,40 35,25" />
               <polygon points="50,60 65,75 50,90 35,75" />

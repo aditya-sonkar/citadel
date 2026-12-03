@@ -1,77 +1,46 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import Link from "next/link";
 
-const CTA: React.FC = () => {
+export default function CTA() {
   return (
-    <section className="w-full px-6 lg:px-10 pt-16 pb-32 md:pt-20 md:pb-44">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 lg:gap-32 items-center">
-
-        {/* Left: Image land1.png */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full relative rounded-sm overflow-hidden border border-black/10 dark:border-white/10"
+    <section className="w-full bg-[#010100] px-6 py-20 font-sans text-white sm:py-24 lg:px-10">
+      <div className="relative mx-auto max-w-[1320px] overflow-hidden border border-white/[0.12]">
+        {/* Mountain Background + Subtle Dot Grid */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0"
         >
           <img
-            src="/land1.png"
-            alt="Citadel Architecture"
-            className="w-full h-auto object-cover opacity-90 dark:opacity-80"
+            src="/images/citadel_bg.png"
+            alt=""
+            className="h-full w-full object-cover object-center"
           />
-        </motion.div>
+          <div className="dot-grid absolute inset-0 opacity-80" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-black/15 to-black/35" />
+        </div>
 
-        {/* Right: Headline + Description + Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col gap-12"
-        >
-          {/* Headline */}
-          <h2
-            className="font-extrabold uppercase tracking-[-0.04em] leading-[0.9] text-black dark:text-white"
-            style={{ fontSize: 'clamp(2.5rem, 5.5vw, 4.5rem)' }}
-          >
-            SHIELD<br />
-            YOUR CORE.
+        {/* Centered Banner Content */}
+        <div className="relative z-10 mx-auto max-w-2xl px-6 py-20 text-center sm:py-24">
+          <h2 className="text-3xl font-medium tracking-[-0.03em] leading-[1.08] text-white drop-shadow-sm sm:text-4xl md:text-5xl">
+            Ship authorization you
+            <br />
+            can explain.
           </h2>
 
-          {/* Label + Description + Buttons */}
-          <div className="flex flex-col gap-8">
-            <span className="text-[10px] font-mono tracking-[0.2em] text-black/50 dark:text-white/30 uppercase">
-              GET STARTED
-            </span>
+          <p className="mx-auto mt-4 max-w-md text-xs leading-relaxed text-white/90 drop-shadow-sm sm:text-sm">
+            Build your first policy, test every access path, and enforce it from
+            your application in minutes.
+          </p>
 
-            <p className="text-black/70 dark:text-white/60 text-lg md:text-xl font-sans leading-relaxed max-w-lg">
-              Feel free to explore the console and deploy your first auth layer.
-              We'll make it bulletproof.
-            </p>
-
-            <div className="flex w-full sm:w-auto gap-2 sm:gap-4">
-              <Link
-                to="/login"
-                className="group flex items-center justify-center flex-1 gap-1 sm:gap-2 px-2 sm:px-6 py-3.5 border border-black/20 dark:border-white/[0.15] text-[8px] sm:text-[10px] font-mono tracking-[0.1em] sm:tracking-[0.18em] text-black/80 dark:text-white/70 uppercase hover:text-black dark:hover:text-white hover:border-black/50 dark:hover:border-white/40 transition-all text-center"
-              >
-                LAUNCH CONSOLE
-                <span className="hidden sm:inline transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-              </Link>
-              <a
-                href="#faq"
-                className="group flex items-center justify-center flex-1 gap-1 sm:gap-2 px-2 sm:px-6 py-3.5 border border-black/20 dark:border-white/[0.15] text-[8px] sm:text-[10px] font-mono tracking-[0.1em] sm:tracking-[0.18em] text-black/80 dark:text-white/70 uppercase hover:text-black dark:hover:text-white hover:border-black/50 dark:hover:border-white/40 transition-all text-center"
-              >
-                EXPLORE FEATURES
-                <span className="hidden sm:inline transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-              </a>
-            </div>
+          <div className="mt-8 flex justify-center">
+            <Link
+              href="/login"
+              className="inline-flex items-center justify-center bg-white px-7 py-3 text-xs font-medium text-black shadow-lg transition-colors hover:bg-zinc-100 sm:text-sm"
+            >
+              Get Started Free
+            </Link>
           </div>
-        </motion.div>
-
+        </div>
       </div>
     </section>
   );
-};
-
-export default CTA;
+}

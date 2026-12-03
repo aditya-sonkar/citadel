@@ -166,7 +166,7 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ isAdmin, setActiveTab }) 
               <div className="flex flex-col gap-1">
                 <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Sign-in URL</span>
                 <a href="/login" className="text-[12px] text-blue-600 dark:text-blue-400 hover:underline break-all font-mono">
-                  {window.location.origin}/login
+                  {typeof window !== 'undefined' ? `${window.location.origin}/login` : '/login'}
                 </a>
               </div>
             </div>

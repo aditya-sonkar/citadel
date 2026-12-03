@@ -1,86 +1,109 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+"use client";
+
+import { useState } from "react";
 
 const faqs = [
-  { 
-    q: "What makes Citadel's policy engine different?", 
-    a: "Citadel uses a native, AWS-style JSON policy evaluator. Instead of hardcoding basic roles, you write declarative policies with Effect, Action, and Resource fields—giving you fine-grained zero-trust authorization out of the box." 
+  {
+    q: "What makes Citadel's policy engine different?",
+    a: "Citadel uses a native, AWS-style JSON policy evaluator. Instead of hardcoding roles, you author declarative policies with Effect, Action, and Resource fields—giving you fine-grained zero-trust authorization out of the box.",
   },
-  { 
-    q: "How does Citadel evaluate my effective permissions?", 
-    a: "It resolves permissions in real-time. Citadel aggregates your individual policies, group policies, and permission boundaries. Explicit Deny statements always override everything, followed by explicit Allows. If neither is found, access is implicitly denied." 
+  {
+    q: "How does Citadel evaluate effective permissions?",
+    a: "It resolves permissions in real time across user policies, group memberships, and permission boundaries. Explicit Deny statements always override everything, followed by explicit Allows capped by boundaries. If neither matches, access is implicitly denied.",
   },
-  { 
-    q: "Can I test my JSON policies before deploying them?", 
-    a: "Yes! Citadel includes an in-memory Policy Simulator. You can mock any request (user, action, and target resource) to see instantly if it will be Allowed or Denied and find the exact statement responsible." 
+  {
+    q: "How do permission boundaries prevent privilege escalation?",
+    a: "A permission boundary sets the absolute maximum permissions an identity can exercise. Even if an attached user or group policy grants broader actions, any request outside the boundary is blocked with BOUNDARY_DENY.",
   },
-  { 
-    q: "What happens if I attach a wildcard Deny (*) policy to my admin user?", 
-    a: "You will immediately lock yourself out of the dashboard, the logs, the settings, and even the logout button. It's the security equivalent of concrete boots. Please don't try this in production!" 
+  {
+    q: "Can I test JSON policies before deploying them?",
+    a: "Yes. Citadel includes a Policy Simulator where you can dry-run any user, action, and target resource to inspect the decision, evaluation path, and matched policy statement in real time.",
+  },
+  {
+    q: "What happens if I attach a wildcard Deny (*) policy to my admin user?",
+    a: "You will immediately lock yourself out of the dashboard, audit logs, and settings—because Citadel's own management routes are enforced by the exact same policy engine.",
   },
 ];
 
-const FAQ: React.FC = () => {
-  const [openIdx, setOpenIdx] = useState<number | null>(null);
+export default function FAQ() {
+  const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <section className="w-full relative px-6 lg:px-10 py-32 max-w-[1400px] mx-auto">
-      
-      <div className="flex flex-col lg:flex-row gap-16 lg:gap-32">
-        
-        {/* Left Side: Sticky Header */}
-        <div className="lg:w-1/3 flex flex-col lg:sticky lg:top-32 h-fit">
-          <h2 className="text-[10px] font-mono tracking-[0.2em] text-black/50 dark:text-white/50 uppercase mb-4">KNOWLEDGE BASE</h2>
-          <h3 className="text-4xl md:text-5xl font-extrabold uppercase tracking-tight text-black dark:text-white leading-[1] mb-6">
-            Frequently <br className="hidden lg:block" /> Asked <br className="hidden lg:block" /> Questions
-          </h3>
-          <p className="text-black/60 dark:text-white/60 text-lg">
-            Everything you need to know about integrating and scaling with Citadel's identity engine.
+    <section className="w-full bg-[#010100] px-6 py-20 font-sans text-white sm:py-24 lg:px-10">
+      <div className="mx-auto flex max-w-[1320px] flex-col gap-12 lg:flex-row lg:items-start lg:gap-20">
+        {/* Left Header */}
+        <header className="lg:w-[38%] lg:shrink-0">
+          <span className="text-xs font-medium uppercase tracking-[0.2em] text-[#3182ce]">
+            FAQ
+          </span>
+          <h2 className="mt-4 text-4xl font-medium tracking-[-0.03em] leading-[1.05] text-white sm:text-5xl">
+            Frequently asked
+            <br />
+            questions.
+          </h2>
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/55 sm:text-base">
+            Everything you need to know about Citadel&apos;s policy engine,
+            boundaries, and audit trail.
           </p>
-        </div>
+        </header>
 
-        {/* Right Side: Accordion */}
-        <div className="lg:w-2/3 flex flex-col border-t border-black/10 dark:border-white/10">
-          {faqs.map((faq, i) => {
-            const isOpen = openIdx === i;
+        {/* Right Accordion Stack */}
+        <div className="flex flex-col gap-3 lg:w-[62%]">
+          {faqs.map((faq, idx) => {
+            const isOpen = openIdx === idx;
             return (
-              <div key={i} className="border-b border-black/10 dark:border-white/10">
+              <div
+                key={faq.q}
+                className={`group border transition-colors duration-300 ${
+                  isOpen
+                    ? "border-white/25 bg-[#0C0D0D]"
+                    : "border-white/[0.12] bg-[#0C0D0D] hover:border-white/25 hover:bg-[#141616]"
+                }`}
+              >
                 <button
-                  onClick={() => setOpenIdx(isOpen ? null : i)}
-                  className="w-full py-8 flex items-center justify-between group text-left focus:outline-none"
+                  type="button"
+                  onClick={() => setOpenIdx(isOpen ? null : idx)}
+                  aria-expanded={isOpen}
+                  className="flex w-full cursor-pointer items-center justify-between gap-6 px-6 py-5 text-left sm:px-7 sm:py-6"
                 >
-                  <span className={`text-xl md:text-2xl font-bold tracking-tight transition-colors duration-300 ${isOpen ? 'text-black dark:text-white' : 'text-black/60 dark:text-white/60 group-hover:text-black dark:group-hover:text-white'}`}>
+                  <span
+                    className={`text-base font-medium tracking-tight transition-colors sm:text-lg ${
+                      isOpen
+                        ? "text-white"
+                        : "text-white/75 group-hover:text-white"
+                    }`}
+                  >
                     {faq.q}
                   </span>
-                  
-                  <span className={`text-3xl font-light transition-transform duration-300 text-black/50 dark:text-white/50 group-hover:text-black dark:group-hover:text-white shrink-0 ml-6 ${isOpen ? 'rotate-45' : ''}`}>
+
+                  <span
+                    aria-hidden="true"
+                    className={`shrink-0 text-xl font-light text-white/45 transition-transform duration-300 group-hover:text-white ${
+                      isOpen ? "rotate-45 text-white" : ""
+                    }`}
+                  >
                     +
                   </span>
                 </button>
-                
-                <AnimatePresence>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <p className="pb-8 text-[16px] md:text-[18px] text-black/60 dark:text-white/60 font-medium leading-relaxed max-w-2xl">
-                        {faq.a}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+
+                <div
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                    isOpen
+                      ? "grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="px-6 pb-6 text-sm leading-relaxed text-white/55 sm:px-7">
+                      {faq.a}
+                    </p>
+                  </div>
+                </div>
               </div>
             );
           })}
         </div>
-
       </div>
     </section>
   );
-};
-
-export default FAQ;
+}
