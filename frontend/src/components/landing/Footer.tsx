@@ -7,24 +7,24 @@ const columns = [
       { label: "Features", href: "/#features" },
       { label: "How it Works", href: "/#how-it-works" },
       { label: "Pricing", href: "/#pricing" },
-      { label: "Changelog", href: "#" },
+      { label: "Console", href: "/login" },
     ],
   },
   {
     title: "RESOURCES",
     links: [
-      { label: "Documentation", href: "#" },
-      { label: "API Reference", href: "#" },
-      { label: "Security", href: "#" },
-      { label: "Status", href: "#" },
+      { label: "Policy Engine", href: "/#features" },
+      { label: "Simulator", href: "/#how-it-works" },
+      { label: "Security", href: "/#features" },
+      { label: "Create Account", href: "/signup" },
     ],
   },
   {
     title: "COMPANY",
     links: [
-      { label: "About", href: "#" },
+      { label: "Overview", href: "/#home" },
       { label: "Support", href: "/#faq" },
-      { label: "Contact", href: "/#cta" },
+      { label: "Get Started", href: "/#cta" },
     ],
   },
 ];
@@ -78,7 +78,7 @@ export default function Footer() {
               </span>
             </Link>
 
-            <p className="mt-4 text-xs leading-relaxed text-white/45 sm:text-[13px]">
+            <p className="mt-4 text-xs leading-relaxed text-white/65 sm:text-[13px]">
               Authorization infrastructure for teams that need to know why.
             </p>
           </div>
@@ -94,7 +94,7 @@ export default function Footer() {
                   <Link
                     key={link.label}
                     href={link.href}
-                    className="text-xs text-white/45 transition-colors hover:text-white sm:text-[13px]"
+                    className="text-xs text-white/65 transition-colors hover:text-white sm:text-[13px]"
                   >
                     {link.label}
                   </Link>
@@ -105,16 +105,16 @@ export default function Footer() {
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-6 text-[11px] text-white/35 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-6 text-[11px] text-white/60 sm:flex-row sm:items-center">
           <span>© 2026 Citadel IAM. All rights reserved.</span>
           <div className="flex items-center gap-6">
-            <Link href="#" className="transition-colors hover:text-white">
+            <Link href="/#faq" className="transition-colors hover:text-white">
               Privacy
             </Link>
-            <Link href="#" className="transition-colors hover:text-white">
+            <Link href="/#faq" className="transition-colors hover:text-white">
               Terms
             </Link>
-            <Link href="#" className="transition-colors hover:text-white">
+            <Link href="/#faq" className="transition-colors hover:text-white">
               Cookies
             </Link>
           </div>

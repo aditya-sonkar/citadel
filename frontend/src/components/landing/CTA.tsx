@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export default function CTA() {
@@ -9,10 +10,13 @@ export default function CTA() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0"
         >
-          <img
+          <Image
             src="/images/citadel_bg.png"
             alt=""
-            className="h-full w-full object-cover object-center"
+            fill
+            sizes="(max-width: 1320px) 100vw, 1320px"
+            quality={75}
+            className="object-cover object-center"
           />
           <div className="dot-grid absolute inset-0 opacity-80" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-black/15 to-black/35" />
@@ -26,7 +30,7 @@ export default function CTA() {
             can explain.
           </h2>
 
-          <p className="mx-auto mt-4 max-w-md text-xs leading-relaxed text-white/90 drop-shadow-sm sm:text-sm">
+          <p className="mx-auto mt-4 max-w-md text-xs leading-relaxed text-white/95 drop-shadow-sm sm:text-sm">
             Build your first policy, test every access path, and enforce it from
             your application in minutes.
           </p>

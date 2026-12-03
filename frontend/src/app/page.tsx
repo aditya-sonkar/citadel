@@ -67,7 +67,7 @@ export default function Home() {
         touchMultiplier: 1.5,
       }}
     >
-      <div className="w-full min-h-screen bg-transparent text-zinc-900 dark:text-white font-display select-none antialiased relative">
+      <div className="w-full min-h-screen bg-transparent text-zinc-900 dark:text-white font-display antialiased relative">
         {/* ── Fixed Navbar ── */}
         <Navbar isLoggedIn={isLoggedIn} activeSection={activeSection} />
 

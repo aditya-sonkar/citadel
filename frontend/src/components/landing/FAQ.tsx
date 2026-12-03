@@ -1,6 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const faqs = [
   {
@@ -26,13 +31,52 @@ const faqs = [
 ];
 
 export default function FAQ() {
-  const [openIdx, setOpenIdx] = useState<number | null>(0);
+  const [openIdx, setOpenIdx] = useState<number | null>();
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const tl = gsap.timeline({
+          defaults: { ease: "power3.out" },
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
+            once: true,
+          },
+        });
+
+        tl.from(".faq-header", {
+          y: 22,
+          opacity: 0,
+          duration: 0.65,
+          clearProps: "transform,opacity",
+        }).from(
+          ".faq-item",
+          {
+            y: 18,
+            opacity: 0,
+            duration: 0.55,
+            stagger: 0.07,
+            clearProps: "transform,opacity",
+          },
+          "-=0.35"
+        );
+      });
+    },
+    { scope: sectionRef }
+  );
 
   return (
-    <section className="w-full bg-[#010100] px-6 py-20 font-sans text-white sm:py-24 lg:px-10">
+    <section
+      ref={sectionRef}
+      className="w-full bg-[#010100] px-6 py-20 font-sans text-white sm:py-24 lg:px-10"
+    >
       <div className="mx-auto flex max-w-[1320px] flex-col gap-12 lg:flex-row lg:items-start lg:gap-20">
         {/* Left Header */}
-        <header className="lg:w-[38%] lg:shrink-0">
+        <header className="faq-header lg:w-[38%] lg:shrink-0">
           <span className="text-xs font-medium uppercase tracking-[0.2em] text-[#3182ce]">
             FAQ
           </span>
@@ -41,7 +85,7 @@ export default function FAQ() {
             <br />
             questions.
           </h2>
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/55 sm:text-base">
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70 sm:text-base">
             Everything you need to know about Citadel&apos;s policy engine,
             boundaries, and audit trail.
           </p>
@@ -54,11 +98,10 @@ export default function FAQ() {
             return (
               <div
                 key={faq.q}
-                className={`group border transition-colors duration-300 ${
-                  isOpen
+                className={`faq-item group border transition-colors duration-300 ${isOpen
                     ? "border-white/25 bg-[#0C0D0D]"
                     : "border-white/[0.12] bg-[#0C0D0D] hover:border-white/25 hover:bg-[#141616]"
-                }`}
+                  }`}
               >
                 <button
                   type="button"
@@ -67,34 +110,31 @@ export default function FAQ() {
                   className="flex w-full cursor-pointer items-center justify-between gap-6 px-6 py-5 text-left sm:px-7 sm:py-6"
                 >
                   <span
-                    className={`text-base font-medium tracking-tight transition-colors sm:text-lg ${
-                      isOpen
+                    className={`text-base font-medium tracking-tight transition-colors sm:text-lg ${isOpen
                         ? "text-white"
                         : "text-white/75 group-hover:text-white"
-                    }`}
+                      }`}
                   >
                     {faq.q}
                   </span>
 
                   <span
                     aria-hidden="true"
-                    className={`shrink-0 text-xl font-light text-white/45 transition-transform duration-300 group-hover:text-white ${
-                      isOpen ? "rotate-45 text-white" : ""
-                    }`}
+                    className={`shrink-0 text-xl font-light text-white/60 transition-transform duration-300 group-hover:text-white ${isOpen ? "rotate-45 text-white" : ""
+                      }`}
                   >
                     +
                   </span>
                 </button>
 
                 <div
-                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
-                    isOpen
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen
                       ? "grid-rows-[1fr] opacity-100"
                       : "grid-rows-[0fr] opacity-0"
-                  }`}
+                    }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-6 pb-6 text-sm leading-relaxed text-white/55 sm:px-7">
+                    <p className="px-6 pb-6 text-sm leading-relaxed text-white/70 sm:px-7">
                       {faq.a}
                     </p>
                   </div>

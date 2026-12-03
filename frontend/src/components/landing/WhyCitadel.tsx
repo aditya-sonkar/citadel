@@ -1,3 +1,12 @@
+"use client";
+
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
 const steps = [
   {
     number: "01",
@@ -22,12 +31,55 @@ const steps = [
   },
 ];
 
+
+
 export default function WhyCitadel() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const t1 = gsap.timeline({
+          defaults: { ease: "power3.out" },
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
+            once: true,
+          },
+        });
+
+        t1.from(".hiw-header", {
+          y: 22,
+          opacity: 0,
+          duration: 0.65,
+          clearProps: "transform,opacity",
+        })
+
+          .from(
+            ".hiw-step",
+            {
+              y: 24,
+              opacity: 0,
+              duration: 0.65,
+              stagger: 0.14,
+              clearProps: "transform,opacity"
+            },
+            "-=0.35"
+          )
+      });
+    },
+    { scope: sectionRef }
+  );
+
   return (
-    <section className="w-full bg-[#010100] px-6 py-20 font-sans text-white sm:py-24 lg:px-10">
+    <section
+      ref={sectionRef}
+      className="w-full bg-[#010100] px-6 pt-14 pb-20 font-sans text-white sm:pt-20 sm:pb-24 lg:px-10">
       <div className="mx-auto max-w-[1320px]">
         {/* Split Header */}
-        <header className="mb-12 flex flex-col justify-between gap-6 lg:mb-14 lg:flex-row lg:items-end">
+        <header className="hiw-header mb-12 flex flex-col justify-between gap-6 lg:mb-14 lg:flex-row lg:items-end">
           <div>
             <span className="text-xs font-medium uppercase tracking-[0.2em] text-[#3182ce]">
               How it works
@@ -39,7 +91,7 @@ export default function WhyCitadel() {
             </h2>
           </div>
 
-          <p className="max-w-sm text-sm leading-relaxed text-white/55">
+          <p className="max-w-sm text-sm leading-relaxed text-white/70">
             Every request follows the same ordered checks, from identity context
             to an auditable reason code.
           </p>
@@ -51,14 +103,14 @@ export default function WhyCitadel() {
             {steps.map((step) => (
               <article
                 key={step.number}
-                className="group relative flex min-h-[260px] flex-col justify-between p-7 transition-colors duration-300 hover:bg-[#141616] sm:min-h-[290px] sm:p-8"
+                className="hiw-step group relative flex min-h-[260px] flex-col justify-between p-7 transition-colors duration-300 hover:bg-[#141616] sm:min-h-[290px] sm:p-8"
               >
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute -top-px -left-px -right-px h-[1.5px] origin-left scale-x-0 bg-white/85 transition-transform duration-300 ease-out group-hover:scale-x-100"
                 />
 
-                <span className="text-xs font-medium tracking-wider text-white/35">
+                <span className="text-xs font-medium tracking-wider text-white/60">
                   {step.number}
                 </span>
 
@@ -66,13 +118,13 @@ export default function WhyCitadel() {
                   <h3 className="mb-3 text-xl font-medium tracking-tight text-white">
                     {step.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-white/55">
+                  <p className="text-sm leading-relaxed text-white/70">
                     {step.description}
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2 text-xs text-white/50">
-                  <span className="h-1.5 w-1.5 rounded-full bg-white/40" />
+                <div className="flex items-center gap-2 text-xs text-white/65">
+                  <span className="h-1.5 w-1.5 rounded-full bg-white/50" />
                   <span>{step.tag}</span>
                 </div>
               </article>
@@ -81,18 +133,18 @@ export default function WhyCitadel() {
 
           {/* Bottom Example Result Bar */}
           <div className="flex flex-col justify-between gap-3 border-t border-white/[0.12] px-7 py-4 text-xs sm:flex-row sm:items-center sm:px-8">
-            <div className="flex items-center gap-2 uppercase tracking-[0.16em] text-white/45">
-              <span className="h-1.5 w-1.5 rounded-full bg-white/60" />
+            <div className="flex items-center gap-2 uppercase tracking-[0.16em] text-white/60">
+              <span className="h-1.5 w-1.5 rounded-full bg-white/70" />
               <span>Example result</span>
             </div>
 
-            <p className="text-white/50">
+            <p className="text-white/65">
               <span className="font-medium text-white">ALLOW_MATCH</span> —
               reports:Read allowed for alice@org.local via ReportsFullAccess and
               within the ReadOnlyAccess boundary.
             </p>
 
-            <span className="text-white/40">Audit log written</span>
+            <span className="text-white/60">Audit log written</span>
           </div>
         </div>
       </div>

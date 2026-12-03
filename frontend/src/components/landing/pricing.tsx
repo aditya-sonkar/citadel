@@ -1,8 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { Check } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const plans = [
   {
@@ -53,14 +58,77 @@ const plans = [
 
 export default function Pricing() {
   const [annual, setAnnual] = useState(true);
+  const sectionRef = useRef<HTMLElement>(null);
+  const hasToggledRef = useRef(false);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const tl = gsap.timeline({
+          defaults: { ease: "power3.out" },
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
+            once: true,
+          },
+        });
+
+        tl.from(".pricing-header", {
+          y: 22,
+          opacity: 0,
+          duration: 0.65,
+          clearProps: "transform,opacity",
+        }).from(
+          ".pricing-card",
+          {
+            y: 28,
+            opacity: 0,
+            duration: 0.7,
+            stagger: 0.1,
+            clearProps: "transform,opacity",
+          },
+          "-=0.35"
+        );
+      });
+    },
+    { scope: sectionRef }
+  );
+
+  useGSAP(
+    () => {
+      if (!hasToggledRef.current) {
+        hasToggledRef.current = true;
+        return;
+      }
+
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          ".pricing-amount",
+          { y: 6, opacity: 0.25 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.24,
+            ease: "power2.out",
+            clearProps: "transform,opacity",
+          }
+        );
+      });
+    },
+    { scope: sectionRef, dependencies: [annual] }
+  );
 
   return (
     <section
+      ref={sectionRef}
       id="pricing"
       className="w-full bg-[#010100] px-6 py-20 font-sans text-white sm:py-24 lg:px-10"
     >
       <div className="mx-auto max-w-[1320px]">
-        <header className="mx-auto mb-12 max-w-2xl text-center sm:mb-14">
+        <header className="pricing-header mx-auto mb-12 max-w-2xl text-center sm:mb-14">
           <span className="text-xs font-medium uppercase tracking-[0.2em] text-[#3182ce]">
             Pricing
           </span>
@@ -76,7 +144,7 @@ export default function Pricing() {
                 className={`cursor-pointer px-4 py-1.5 text-xs font-medium transition-colors ${
                   !annual
                     ? "bg-white text-black"
-                    : "text-white/55 hover:text-white"
+                    : "text-white/70 hover:text-white"
                 }`}
               >
                 Monthly
@@ -87,13 +155,13 @@ export default function Pricing() {
                 className={`cursor-pointer px-4 py-1.5 text-xs font-medium transition-colors ${
                   annual
                     ? "bg-white text-black"
-                    : "text-white/55 hover:text-white"
+                    : "text-white/70 hover:text-white"
                 }`}
               >
                 Annual
               </button>
             </div>
-            <span className="text-xs font-medium text-white/50">Save 20%</span>
+            <span className="text-xs font-medium text-white/65">Save 20%</span>
           </div>
         </header>
 
@@ -105,7 +173,7 @@ export default function Pricing() {
             return (
               <article
                 key={plan.name}
-                className={`group relative flex flex-col justify-between border px-7 transition-colors duration-300 sm:px-8 ${
+                className={`pricing-card group relative flex flex-col justify-between border px-7 transition-colors duration-300 sm:px-8 ${
                   plan.featured
                     ? "min-h-[520px] border-white/[0.18] border-t-white/85 bg-[#21283B] py-10 sm:py-12"
                     : "min-h-[460px] border-white/12 bg-[#0C0D0D] py-8 hover:border-white/25 hover:bg-[#141616] sm:py-9"
@@ -130,16 +198,16 @@ export default function Pricing() {
                     )}
                   </div>
 
-                  <p className="mt-2.5 text-sm leading-relaxed text-white/60">
+                  <p className="mt-2.5 text-sm leading-relaxed text-white/70">
                     {plan.description}
                   </p>
 
-                  <div className="mt-8 flex items-baseline gap-1.5">
+                  <div className="pricing-amount mt-8 flex items-baseline gap-1.5">
                     <span className="text-4xl font-medium tracking-tight text-white sm:text-[42px]">
                       {price}
                     </span>
                     {hasPeriod && (
-                      <span className="text-sm text-white/50">/ month</span>
+                      <span className="text-sm text-white/65">/ month</span>
                     )}
                   </div>
 

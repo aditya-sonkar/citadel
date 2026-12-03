@@ -1,4 +1,13 @@
+"use client";
+
+import { useRef } from "react";
+import Image from "next/image";
 import { ServerCog } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type Feature = {
   category: string;
@@ -52,14 +61,52 @@ const features: Feature[] = [
 ];
 
 export default function UseCases() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const tl = gsap.timeline({
+          defaults: { ease: "power3.out" },
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
+            once: true,
+          },
+        });
+
+        tl.from(".features-header", {
+          y: 22,
+          opacity: 0,
+          duration: 0.65,
+          clearProps: "transform,opacity",
+        }).from(
+          ".feature-card",
+          {
+            y: 26,
+            opacity: 0,
+            duration: 0.65,
+            stagger: 0.08,
+            clearProps: "transform,opacity",
+          },
+          "-=0.35"
+        );
+      });
+    },
+    { scope: sectionRef }
+  );
+
   return (
     <section
+      ref={sectionRef}
       id="features"
       className="w-full bg-[#010100] px-6 py-20 text-white sm:py-24 lg:px-10"
     >
       <div className="mx-auto max-w-[1320px]">
         {/* Centered Header */}
-        <header className="mx-auto mb-12 max-w-2xl text-center sm:mb-14">
+        <header className="features-header mx-auto mb-12 max-w-2xl text-center sm:mb-14">
           <div className="mb-6 flex items-center justify-center">
             <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#3182ce]">
               Features
@@ -72,7 +119,7 @@ export default function UseCases() {
             Authorization
           </h2>
 
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-white/50 sm:text-[15px]">
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-white/65 sm:text-[15px]">
             Everything you need to author policies, cap privileges, test access
             paths, and audit every decision.
           </p>
@@ -83,7 +130,7 @@ export default function UseCases() {
           {features.map((feature) => (
             <article
               key={feature.title}
-              className="group relative flex min-h-[260px] flex-col justify-between border border-white/[0.12] bg-[#0C0D0D] p-7 transition-colors duration-300 hover:border-white/25 hover:bg-[#141616] sm:min-h-[290px] sm:p-8"
+              className="feature-card group relative flex min-h-[260px] flex-col justify-between border border-white/[0.12] bg-[#0C0D0D] p-7 transition-colors duration-300 hover:border-white/25 hover:bg-[#141616] sm:min-h-[290px] sm:p-8"
             >
               {/* Left-to-right bright top edge */}
               <span
@@ -95,10 +142,13 @@ export default function UseCases() {
               <div className="flex items-start justify-between gap-4">
                 <div className="flex h-11 w-11 items-center justify-center bg-[#21283B] transition-colors duration-300 group-hover:bg-[#2C3754]">
                   {feature.iconSrc ? (
-                    <img
+                    <Image
                       src={feature.iconSrc}
                       alt=""
                       aria-hidden="true"
+                      width={20}
+                      height={20}
+                      unoptimized
                       className="h-5 w-5 brightness-0 invert opacity-90 transition-opacity group-hover:opacity-100"
                     />
                   ) : (
@@ -109,7 +159,7 @@ export default function UseCases() {
                     />
                   )}
                 </div>
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40 transition-colors group-hover:text-white/65">
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/60 transition-colors group-hover:text-white/80">
                   {feature.category}
                 </span>
               </div>
@@ -119,7 +169,7 @@ export default function UseCases() {
                 <h3 className="mb-3 text-xl font-medium tracking-[-0.02em] leading-snug text-white">
                   {feature.title}
                 </h3>
-                <p className="text-xs leading-relaxed text-white/50 sm:text-[13px]">
+                <p className="text-xs leading-relaxed text-white/65 sm:text-[13px]">
                   {feature.description}
                 </p>
               </div>
