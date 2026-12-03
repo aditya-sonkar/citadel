@@ -7,6 +7,22 @@ export const api = axios.create({
   },
 });
 
+let hasWarmedUp = false;
+
+/** Silently pings the backend /health endpoint once per load to wake cold-started instances. */
+export const warmUpBackend = () => {
+  if (hasWarmedUp || typeof window === 'undefined') return;
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL?.trim().replace(/\/+$/, '');
+  if (!apiUrl) return;
+  hasWarmedUp = true;
+
+  const healthUrl = apiUrl.endsWith('/api')
+    ? `${apiUrl.slice(0, -4)}/health`
+    : `${apiUrl}/health`;
+
+  fetch(healthUrl, { mode: 'no-cors', cache: 'no-store' }).catch(() => {});
+};
+
 // Attach access token to every request
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('citadel_token');

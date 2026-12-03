@@ -11,6 +11,7 @@ import Pricing from "@/components/landing/pricing";
 import FAQ from "@/components/landing/FAQ";
 import CTA from "@/components/landing/CTA";
 import Footer from "@/components/landing/Footer";
+import { warmUpBackend } from "@/lib/axios";
 
 const subscribeToAuth = (callback: () => void) => {
   window.addEventListener("storage", callback);
@@ -30,6 +31,7 @@ export default function Home() {
 
   useEffect(() => {
     document.documentElement.classList.add("dark");
+    warmUpBackend();
 
     // Intersection Observer to track visible sections
     const observer = new IntersectionObserver(
@@ -74,7 +76,7 @@ export default function Home() {
           <div id="home" data-section-name="SECURE YOUR PERIMETER">
             <Hero />
           </div>
-          <div id="what-we-do" data-section-name="WHAT WE DO">
+          <div id="how-it-works" data-section-name="HOW IT WORKS">
             <WhyCitadel />
           </div>
           <div data-section-name="FEATURES">

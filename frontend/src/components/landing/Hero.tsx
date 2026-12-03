@@ -39,7 +39,7 @@ export default function Hero() {
               Launch Console
             </Link>
             <Link
-              href="#features"
+              href="#how-it-works"
               className="w-full sm:w-auto px-7 py-3 bg-white hover:bg-zinc-100 text-black text-sm font-medium text-center shadow-xl transition-all"
             >
               See How It Works

@@ -10,9 +10,8 @@ interface NavbarProps {
 }
 
 const navItems = [
-  { label: "Home", href: "/#home" },
   { label: "Features", href: "/#features" },
-  { label: "How it Works", href: "/#what-we-do" },
+  { label: "How it Works", href: "/#how-it-works" },
   { label: "Pricing", href: "/#pricing" },
   { label: "Support", href: "/#faq" },
 ];

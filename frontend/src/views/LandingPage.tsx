@@ -68,7 +68,7 @@ const LandingPage: React.FC = () => {
           <div id="hero" data-section-name="SECURE YOUR PERIMETER">
             <Hero />
           </div>
-          <div id="what-we-do" data-section-name="WHAT WE DO">
+          <div id="how-it-works" data-section-name="HOW IT WORKS">
             <WhyCitadel />
           </div>
           <div id="use-cases" data-section-name="USE CASES">

@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Sun, Moon } from "lucide-react";
 import { motion } from "framer-motion";
 import axios from "axios";
-import { api } from "../lib/axios";
+import { api, warmUpBackend } from "../lib/axios";
 import { useTheme } from "../components/ThemeProvider";
 
 const getErrorMessage = (err: unknown, fallback: string): string => {
@@ -26,6 +26,10 @@ const LoginPage: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const { theme, toggleTheme } = useTheme();
   const router = useRouter();
+
+  useEffect(() => {
+    warmUpBackend();
+  }, []);
 
   // Reset password states
   const [isForgotPassword, setIsForgotPassword] = useState(false);
